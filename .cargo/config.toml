@@ -1,8 +1,12 @@
+[env]
+RUSTC_BOOTSTRAP = "1"
+
 [target.x86_64-bottlerocket-linux-musl]
 linker = "/usr/bin/x86_64-bottlerocket-linux-musl-gcc"
 ar = "/usr/bin/x86_64-bottlerocket-linux-musl-gcc-ar"
 
 rustflags = [
+  "-Zunstable-options",
   "-Ctarget-feature=+crt-static",
   "-Clink-arg=-Wl,-Bstatic",
   "-Clink-arg=-lc",
@@ -15,6 +19,7 @@ linker = "/usr/bin/aarch64-bottlerocket-linux-musl-gcc"
 ar = "/usr/bin/aarch64-bottlerocket-linux-musl-gcc-ar"
 
 rustflags = [
+  "-Zunstable-options",
   "-Ctarget-feature=+crt-static",
   "-Clink-arg=-Wl,-Bstatic",
   "-Clink-arg=-lc",
